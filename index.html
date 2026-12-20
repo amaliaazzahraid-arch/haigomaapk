@@ -81,7 +81,72 @@
   .onboard-auth .auth-links a,.onboard-auth .link{color:#805a32;}
   .onboard-auth .auth-foot{color:#8a8176;}
   @media(min-width:700px){.app{max-width:720px}.screen{padding-left:24px;padding-right:24px}.nav{width:min(720px,100%)}}
-  </style>
+  
+  /* HAI GOMA — dark chocolate & white palette */
+  :root{
+    --bg:#24130c;--panel:#321b11;--panel2:#402417;
+    --gold:#d6b47a;--gold2:#f0d9ad;--cream:#fffaf4;
+    --muted:#c8b8a8;--line:#65432d;
+  }
+  body{
+    background:radial-gradient(ellipse at 50% -18%,#58331f 0,#2b180f 48%,#1b0e09 100%);
+    color:#fffaf4;
+  }
+  .onboarding{
+    background:linear-gradient(160deg,#3a2115 0%,#28150e 58%,#1d0f0a 100%);
+    color:#fff;
+  }
+  .onboard-logo{color:#fff;}
+  .onboard-logo small{color:#e2c69a;}
+  .onboard-skip{color:#eee1d2;}
+  .onboard-art{background:linear-gradient(145deg,#f7f2eb,#e8d9c5);box-shadow:0 18px 45px #12080355;}
+  .onboard-art:before{background:#d9c3a5;}
+  .onboard-art:after{background:#c9a77a;}
+  .onboard-symbol{background:#fff;color:#684329;box-shadow:0 12px 30px #2b180f25;}
+  .onboard-kicker{color:#e0bd83;}
+  .onboard-title{color:#fffaf4;}
+  .onboard-copy{color:#e2d6ca;}
+  .onboard-note{color:#f2dfc4;background:#4a2c1c;border:1px solid #795538;}
+  .onboard-voucher{background:#fffaf4;border-color:#d6b47a;color:#4a2b19;}
+  .onboard-voucher span{color:#76583e;}
+  .onboard-dots button{background:#8b7462;}
+  .onboard-dots button.active{background:#f0d9ad;}
+  .onboard-action.login{background:#fff;color:#3a2115;border-color:#fff;}
+  .onboard-action.register{background:transparent;color:#fff;border-color:#d9bd91;}
+  .onboard-caption{color:#cbb9a7;}
+  .onboard-auth{
+    background:radial-gradient(ellipse at 50% 8%,#58331f 0,#2b180f 50%,#1b0e09 100%);
+    color:#fffaf4;
+  }
+  .onboard-auth .authbrand .brand{color:#e0bd83;}
+  .onboard-auth .authbrand h1{color:#fffaf4;}
+  .onboard-auth .authbrand p,.onboard-auth .tiny{color:#d8c8b8;}
+  .onboard-auth .auth-panel{
+    background:linear-gradient(155deg,#3a2418f5,#24150ef7);
+    border:1px solid #80603d;
+    box-shadow:0 24px 70px #10080380,inset 0 1px #ffffff0b;
+  }
+  .onboard-auth .auth-panel .tabs{background:#1c100b;border:1px solid #60452e;}
+  .onboard-auth .auth-panel .tabs button{color:#d8c8b8;}
+  .onboard-auth .auth-panel .tabs button.active{background:#fff;color:#3a2115;}
+  .onboard-auth .auth-panel .field label{color:#e0c69f;}
+  .onboard-auth .auth-panel .field input{background:#1c110c;border-color:#6b4b31;color:#fff;}
+  .onboard-auth .auth-panel .field input::placeholder{color:#a99785;}
+  .onboard-auth .password-toggle{background:#4a2c1c;color:#fff;border-color:#80603d;}
+  .onboard-auth .auth-panel .btn.full{background:#fff;color:#3a2115;box-shadow:none;}
+  .onboard-auth .auth-links a,.onboard-auth .link{color:#f0d9ad;}
+  .onboard-auth .auth-foot{color:#bca996;}
+
+
+  .onboard-header-actions{display:flex;align-items:center;gap:7px}
+  .language-label{font-size:10px;color:#e5d4c2}
+  .language-select{appearance:none;border:1px solid #80603d;border-radius:22px;background:#3a2115;color:#fffaf4;padding:8px 27px 8px 11px;font-size:11px;max-width:125px;outline:none}
+  .language-select:focus-visible{outline:2px solid #f0d9ad;outline-offset:2px}
+  .onboard-main{cursor:pointer;touch-action:pan-y}
+  .onboard-main:active .onboard-art{transform:scale(.99)}
+  .onboard-art{transition:transform .18s ease}
+
+</style>
 </head>
 <body><div id="root"></div><div id="toast" class="toast hide"></div>
 <script type="module">
@@ -109,22 +174,69 @@ function shell(html,active='home',role='patient'){let nav=role==='admin'?[['over
 window.go=p=>{page=p;renderPage()};
 async function refreshProfile(){if(!session)return;const {data,error}=await supabase.from('profiles').select('*').eq('id',session.user.id).single();if(error)throw error;profile=data;if(profile.role==='therapist'){const r=await supabase.from('therapist_profiles').select('*').eq('user_id',profile.id).maybeSingle();therapistProfile=r.data} }
 async function start(){if(!configured){auth();return}const {data:{session:s}}=await supabase.auth.getSession();session=s;if(session){try{await refreshProfile();subscribeRealtime()}catch(e){console.error(e);toast('Profil belum siap: '+e.message)}}renderPage()}
-const onboardingSlides=[
- {kicker:'HAI GOMA · HOME WELLNESS',title:'Selamat datang di Hai Goma!',copy:'Aplikasi layanan kesehatan pijat, bekam dan lulur dengan terapis berpengalaman, profesional dan bersertifikasi. Ada diskon hingga 50% untuk kamu!',symbol:'<svg viewBox="0 0 100 100"><path d="M20 61c10-24 50-24 60 0M28 65c8-13 36-13 44 0M50 23v17M40 32h20M25 78h50"/><path d="M35 48c-4-6-3-13 2-17M65 48c4-6 3-13-2-17"/></svg>'},
- {kicker:'TERAPIS PROFESIONAL',title:'Pilih terapis favorit kamu!',copy:'Temukan terapis profesional yang sesuai dengan kebutuhan dan preferensi kamu.',note:'HAI GOMA hanya menyediakan layanan wellness profesional. Tidak menerima layanan plus-plus, asusila, atau layanan yang melanggar hukum.',symbol:'<svg viewBox="0 0 100 100"><circle cx="50" cy="34" r="15"/><path d="M22 82c2-18 13-28 28-28s26 10 28 28M35 31c2-12 28-18 31 0M43 36h.1M57 36h.1"/></svg>'},
- {kicker:'PILIH PERAWATAN',title:'Pijat Full Body / Reflexology',copy:'Meredakan pegal, membantu mengurangi ketegangan otot, dan mengembalikan rasa nyaman pada tubuh.',symbol:'<svg viewBox="0 0 100 100"><path d="M18 65c10-12 18-18 27-18 6 0 8 5 4 9l-8 8M51 63l17-17c5-5 13 2 8 7L59 72M20 72l12 8c7 4 14 4 21 0l24-15M35 43l-5-8M48 39l-1-10M61 42l4-8"/></svg>'},
- {kicker:'BODY TREATMENT',title:'Pijat + Lulur',copy:'Membantu merilekskan tubuh, melancarkan sirkulasi, sekaligus membuat kulit terasa lebih bersih dan halus.',symbol:'<svg viewBox="0 0 100 100"><path d="M22 68c10-20 46-20 56 0M30 68l-7 13h54l-7-13M36 43c0-8 7-14 14-14s14 6 14 14M42 47l-8 8M58 47l8 8M50 12v9M24 25l7 7M76 25l-7 7"/></svg>'},
- {kicker:'CUPPING THERAPY',title:'Bekam Kering / Basah',copy:'Bekam kering: terapi tanpa sayatan yang menggunakan tekanan vakum untuk membantu meredakan pegal dan ketegangan otot. Bekam basah: terapi dengan sayatan ringan dan pengeluaran darah terbatas pada area tubuh tertentu.',note:'Pilihan perawatan sesuai kebutuhan tubuh untuk membantu memberikan rasa lebih ringan, nyaman, dan rileks.',symbol:'<svg viewBox="0 0 100 100"><path d="M30 23h40l-5 43c-1 9-29 9-30 0zM35 23c0-10 30-10 30 0M40 40h20M42 52c4 4 12 4 16 0M50 64v9"/></svg>'},
- {kicker:'PROMO KHUSUS MEMBER',title:'Nikmati voucher spesial HAI GOMA!',copy:'Gunakan voucher berikut untuk menikmati perawatan wellness di rumah dengan lebih hemat.',voucher:true,symbol:'<svg viewBox="0 0 100 100"><path d="M17 30h66v15a10 10 0 0 0 0 20v15H17V65a10 10 0 0 0 0-20zM50 30v50M39 45h.1M61 65h.1"/></svg>'}
+
+const onboardingContent={
+ id:[
+  {kicker:'HAI GOMA · HOME WELLNESS',title:'Selamat datang di Hai Goma!',copy:'Aplikasi layanan kesehatan pijat, bekam dan lulur dengan terapis berpengalaman, profesional dan bersertifikasi. Ada diskon hingga 50% untuk kamu!'},
+  {kicker:'TERAPIS PROFESIONAL',title:'Pilih terapis favorit kamu!',copy:'Temukan terapis profesional yang sesuai dengan kebutuhan dan preferensi kamu.',note:'HAI GOMA hanya menyediakan layanan wellness profesional. Tidak menerima layanan plus-plus, asusila, atau layanan yang melanggar hukum.'},
+  {kicker:'PILIH PERAWATAN',title:'Pijat Full Body / Reflexology',copy:'Meredakan pegal, membantu mengurangi ketegangan otot, dan mengembalikan rasa nyaman pada tubuh.'},
+  {kicker:'BODY TREATMENT',title:'Pijat + Lulur',copy:'Membantu merilekskan tubuh, melancarkan sirkulasi, sekaligus membuat kulit terasa lebih bersih dan halus.'},
+  {kicker:'CUPPING THERAPY',title:'Bekam Kering / Basah',copy:'Bekam kering: terapi tanpa sayatan yang menggunakan tekanan vakum untuk membantu meredakan pegal dan ketegangan otot. Bekam basah: terapi dengan sayatan ringan dan pengeluaran darah terbatas pada area tubuh tertentu.',note:'Pilihan perawatan sesuai kebutuhan tubuh untuk membantu memberikan rasa lebih ringan, nyaman, dan rileks.'},
+  {kicker:'PROMO KHUSUS MEMBER',title:'Nikmati voucher spesial HAI GOMA!',copy:'Gunakan voucher berikut untuk menikmati perawatan wellness di rumah dengan lebih hemat.'}
+ ],
+ en:[
+  {kicker:'HAI GOMA · HOME WELLNESS',title:'Welcome to Hai Goma!',copy:'Professional massage, cupping, and body scrub services delivered by experienced, certified therapists. Enjoy discounts of up to 50%!'},
+  {kicker:'PROFESSIONAL THERAPISTS',title:'Choose your favorite therapist!',copy:'Find a professional therapist who matches your needs and preferences.',note:'HAI GOMA provides professional wellness services only. Inappropriate, sexual, or unlawful services are strictly prohibited.'},
+  {kicker:'CHOOSE YOUR TREATMENT',title:'Full Body Massage / Reflexology',copy:'Relieves soreness, helps ease muscle tension, and restores comfort throughout your body.'},
+  {kicker:'BODY TREATMENT',title:'Massage + Body Scrub',copy:'Helps relax your body, support circulation, and leave your skin feeling cleaner and smoother.'},
+  {kicker:'CUPPING THERAPY',title:'Dry / Wet Cupping',copy:'Dry cupping: a non-incision vacuum therapy that may help ease soreness and muscle tension. Wet cupping: cupping with small superficial incisions and limited blood removal on selected areas.',note:'Choose a treatment based on your body’s needs to help you feel lighter, more comfortable, and relaxed.'},
+  {kicker:'MEMBER SPECIAL',title:'Enjoy a special HAI GOMA voucher!',copy:'Use this voucher to enjoy wellness treatments at home for less.'}
+ ],
+ zh:[
+  {kicker:'HAI GOMA · 家庭健康护理',title:'欢迎来到 Hai Goma！',copy:'我们提供按摩、拔罐和身体磨砂护理服务，由经验丰富、专业且持证的理疗师为您服务。优惠最高可达五折！'},
+  {kicker:'专业理疗师',title:'选择您喜爱的理疗师！',copy:'根据您的需求和偏好，选择合适的专业理疗师。',note:'HAI GOMA 仅提供专业健康护理服务。严禁任何不当、色情或违法服务。'},
+  {kicker:'选择护理项目',title:'全身按摩 / 足底反射疗法',copy:'帮助缓解身体酸痛、减轻肌肉紧张，让身体恢复舒适。'},
+  {kicker:'身体护理',title:'按摩 + 身体磨砂',copy:'帮助放松身体、促进血液循环，并让肌肤感觉更加洁净柔滑。'},
+  {kicker:'拔罐疗法',title:'干拔罐 / 湿拔罐',copy:'干拔罐：无需切口，通过负压吸附帮助缓解酸痛和肌肉紧张。湿拔罐：在特定部位进行轻微浅表切口，并少量排出血液。',note:'根据身体需求选择护理项目，帮助您感受轻松、舒适与放松。'},
+  {kicker:'会员专属优惠',title:'领取 HAI GOMA 专属优惠券！',copy:'使用优惠券，在家享受更实惠的健康护理服务。'}
+ ]
+};
+const onboardingSymbols=[
+ '<svg viewBox="0 0 100 100"><path d="M20 61c10-24 50-24 60 0M28 65c8-13 36-13 44 0M50 23v17M40 32h20M25 78h50"/><path d="M35 48c-4-6-3-13 2-17M65 48c4-6 3-13-2-17"/></svg>',
+ '<svg viewBox="0 0 100 100"><circle cx="50" cy="34" r="15"/><path d="M22 82c2-18 13-28 28-28s26 10 28 28M35 31c2-12 28-18 31 0M43 36h.1M57 36h.1"/></svg>',
+ '<svg viewBox="0 0 100 100"><path d="M18 65c10-12 18-18 27-18 6 0 8 5 4 9l-8 8M51 63l17-17c5-5 13 2 8 7L59 72M20 72l12 8c7 4 14 4 21 0l24-15M35 43l-5-8M48 39l-1-10M61 42l4-8"/></svg>',
+ '<svg viewBox="0 0 100 100"><path d="M22 68c10-20 46-20 56 0M30 68l-7 13h54l-7-13M36 43c0-8 7-14 14-14s14 6 14 14M42 47l-8 8M58 47l8 8M50 12v9M24 25l7 7M76 25l-7 7"/></svg>',
+ '<svg viewBox="0 0 100 100"><path d="M30 23h40l-5 43c-1 9-29 9-30 0zM35 23c0-10 30-10 30 0M40 40h20M42 52c4 4 12 4 16 0M50 64v9"/></svg>',
+ '<svg viewBox="0 0 100 100"><path d="M17 30h66v15a10 10 0 0 0 0 20v15H17V65a10 10 0 0 0 0-20zM50 30v50M39 45h.1M61 65h.1"/></svg>'
 ];
+const onboardText={
+ id:{skip:'Lewati',login:'Masuk',register:'Daftar',slide:'dari',swipe:'Geser atau ketuk untuk melihat slide',voucher:'VOUCHER DISKON',free:'FREE TRANSPORT + FREE TOTOK WAJAH',language:'Bahasa'},
+ en:{skip:'Skip',login:'Log in',register:'Sign up',slide:'of',swipe:'Swipe or tap to view slides',voucher:'DISCOUNT VOUCHER',free:'FREE TRANSPORT + FREE FACIAL ACUPRESSURE',language:'Language'},
+ zh:{skip:'跳过',login:'登录',register:'注册',slide:'共',swipe:'滑动或轻触以查看下一页',voucher:'优惠券',free:'免费交通 + 免费面部穴位护理',language:'语言'}
+};
+let currentLanguage='id';
+try{currentLanguage=localStorage.getItem('haiGomaLanguage')||'id'}catch(e){}
 let onboardingIndex=0;
 let onboardTouchX=null;
-function renderOnboarding(){const slide=onboardingSlides[onboardingIndex];root.innerHTML=`<section class="onboarding"><header class="onboard-top"><div class="onboard-logo">GOMA<small>PROFESSIONAL HOME MASSAGE &amp; WELLNESS</small></div><button class="onboard-skip" onclick="finishOnboarding()">Lewati</button></header><main class="onboard-main" ontouchstart="onboardTouchStart(event)" ontouchend="onboardTouchEnd(event)"><div class="onboard-art"><div class="onboard-symbol">${slide.symbol}</div></div><div class="onboard-kicker">${slide.kicker}</div><h1 class="onboard-title">${slide.title}</h1><p class="onboard-copy">${slide.copy}</p>${slide.note?`<div class="onboard-note">${slide.note}</div>`:''}${slide.voucher?`<div class="onboard-voucher"><span>VOUCHER DISKON</span><strong>GOMATREAR26</strong><span>FREE TRANSPORT + FREE TOTOK WAJAH</span></div>`:''}</main><footer class="onboard-bottom"><div class="onboard-dots">${onboardingSlides.map((_,i)=>`<button class="${i===onboardingIndex?'active':''}" aria-label="Slide ${i+1}" onclick="showOnboardingSlide(${i})"></button>`).join('')}</div><div class="onboard-actions"><button class="onboard-action login" onclick="openOnboardingAuth('login')">Masuk</button><button class="onboard-action register" onclick="openOnboardingAuth('register')">Daftar</button></div><p class="onboard-caption">${onboardingIndex+1} dari ${onboardingSlides.length} · Geser untuk melihat slide</p></footer></section>`;}
-window.showOnboardingSlide=i=>{onboardingIndex=Math.max(0,Math.min(onboardingSlides.length-1,i));renderOnboarding()};
+let onboardTimer=null;
+let onboardLastTouchAt=0;
+function currentSlides(){return onboardingContent[currentLanguage]||onboardingContent.id}
+function currentOnboardText(){return onboardText[currentLanguage]||onboardText.id}
+function stopOnboardTimer(){if(onboardTimer){clearInterval(onboardTimer);onboardTimer=null}}
+function startOnboardTimer(){stopOnboardTimer();onboardTimer=setInterval(()=>{if(document.querySelector('.onboarding'))showOnboardingSlide((onboardingIndex+1)%currentSlides().length)},5000)}
+function setOnboardingLanguage(lang){currentLanguage=['id','en','zh'].includes(lang)?lang:'id';try{localStorage.setItem('haiGomaLanguage',currentLanguage)}catch(e){};onboardingIndex=0;renderOnboarding()}
+window.setOnboardingLanguage=setOnboardingLanguage;
+function renderOnboarding(){
+ const slides=currentSlides(),slide=slides[onboardingIndex],tx=currentOnboardText();
+ root.innerHTML=`<section class="onboarding"><header class="onboard-top"><div class="onboard-logo">GOMA<small>PROFESSIONAL HOME MASSAGE &amp; WELLNESS</small></div><div class="onboard-header-actions"><label class="language-label" for="onboardLanguage">${tx.language}</label><select id="onboardLanguage" class="language-select" aria-label="Choose language" onchange="setOnboardingLanguage(this.value)"><option value="id" ${currentLanguage==='id'?'selected':''}>🇮🇩 Indonesia</option><option value="en" ${currentLanguage==='en'?'selected':''}>🇬🇧 English</option><option value="zh" ${currentLanguage==='zh'?'selected':''}>🇨🇳 中文</option></select></div></header><main class="onboard-main" onclick="onboardTapNext(event)" ontouchstart="onboardTouchStart(event)" ontouchend="onboardTouchEnd(event)"><div class="onboard-art"><div class="onboard-symbol">${onboardingSymbols[onboardingIndex]}</div></div><div class="onboard-kicker">${slide.kicker}</div><h1 class="onboard-title">${slide.title}</h1><p class="onboard-copy">${slide.copy}</p>${slide.note?`<div class="onboard-note">${slide.note}</div>`:''}${onboardingIndex===5?`<div class="onboard-voucher"><span>${tx.voucher}</span><strong>GOMATREAR26</strong><span>${tx.free}</span></div>`:''}</main><footer class="onboard-bottom"><div class="onboard-dots">${slides.map((_,i)=>`<button class="${i===onboardingIndex?'active':''}" aria-label="Slide ${i+1}" onclick="showOnboardingSlide(${i})"></button>`).join('')}</div><div class="onboard-actions"><button class="onboard-action login" onclick="openOnboardingAuth('login')">${tx.login}</button><button class="onboard-action register" onclick="openOnboardingAuth('register')">${tx.register}</button></div><p class="onboard-caption">${onboardingIndex+1} ${tx.slide} ${slides.length} · ${tx.swipe}</p></footer></section>`;
+ startOnboardTimer();
+}
+window.showOnboardingSlide=i=>{onboardingIndex=(i+currentSlides().length)%currentSlides().length;renderOnboarding()};
+window.onboardTapNext=e=>{if(Date.now()-onboardLastTouchAt<450)return;if(e.target.closest('button,select,label'))return;showOnboardingSlide(onboardingIndex+1)};
 window.onboardTouchStart=e=>{onboardTouchX=e.changedTouches?.[0]?.clientX??null};
-window.onboardTouchEnd=e=>{if(onboardTouchX===null)return;const dx=e.changedTouches?.[0]?.clientX-onboardTouchX;onboardTouchX=null;if(Math.abs(dx)>45){if(dx<0&&onboardingIndex<onboardingSlides.length-1)showOnboardingSlide(onboardingIndex+1);else if(dx>0&&onboardingIndex>0)showOnboardingSlide(onboardingIndex-1)}};
-window.openOnboardingAuth=mode=>{try{localStorage.setItem('haiGomaOnboardingSeen','1')}catch(e){}authMode=mode;auth(true)};
-window.finishOnboarding=()=>{try{localStorage.setItem('haiGomaOnboardingSeen','1')}catch(e){};auth(true)};
+window.onboardTouchEnd=e=>{if(onboardTouchX===null)return;const dx=e.changedTouches?.[0]?.clientX-onboardTouchX;onboardTouchX=null;onboardLastTouchAt=Date.now();if(Math.abs(dx)>45){if(dx<0)showOnboardingSlide(onboardingIndex+1);else showOnboardingSlide(onboardingIndex-1)}};
+window.openOnboardingAuth=mode=>{stopOnboardTimer();try{localStorage.setItem('haiGomaOnboardingSeen','1')}catch(e){}authMode=mode;auth(true)};
+window.finishOnboarding=()=>{stopOnboardTimer();try{localStorage.setItem('haiGomaOnboardingSeen','1')}catch(e){};auth(true)};
 function auth(showLogin=false){clearInterval(flipTimer);if(!showLogin){let seen=false;try{seen=localStorage.getItem('haiGomaOnboardingSeen')==='1'}catch(e){}if(!seen){renderOnboarding();return}}root.innerHTML=`<div class="onboard-auth"><div class="authbox"><div class="authbrand"><div class="logo-frame"><img src="goma-logo-white.webp?v=2" alt="Logo HAI GOMA"></div><div class="brand">Professional Home Massage &amp; Wellness</div><h1>Selamat Datang di<br>Hai Goma</h1><p>Layanan kesehatan pijat, bekam dan lulur dengan terapis berpengalaman, profesional dan bersertifikasi.</p></div>${configured?'':noteSetup()}<div class="auth-panel"><div class="tabs"><button class="${authMode==='login'?'active':''}" onclick="setAuth('login')">MASUK</button><button class="${authMode==='register'?'active':''}" onclick="setAuth('register')">DAFTAR</button></div><div id="authForm">${authForm()}</div></div><p class="auth-foot">Dengan melanjutkan, Anda menyetujui ketentuan layanan dan kebijakan privasi HAI GOMA.</p></div></div>`}
 function authForm(){
  if(authMode==='forgot')return `<a class="back-link" onclick="setAuth('login')">← Kembali ke masuk</a><div class="auth-kicker">ACCOUNT RECOVERY</div><h2 style="font:23px Georgia;text-align:center;margin:0 0 8px">Lupa Password?</h2><p class="tiny" style="margin:0 0 18px">Masukkan nomor WhatsApp yang terdaftar. Admin akan membantu verifikasi akun Anda.</p><div class="field"><label>Nomor WhatsApp terdaftar</label><input id="resetPhone" inputmode="tel" placeholder="08xxxxxxxxxx"></div><button class="btn full" onclick="requestResetCode()">MINTA KODE ADMIN</button><div class="notice" style="margin-top:14px">Kode bersifat rahasia, hanya berlaku satu kali selama 5 menit. Jangan bagikan kode kepada orang lain.</div><div class="field"><label>Kode admin 6 digit</label><input id="resetCode" inputmode="numeric" maxlength="6" placeholder="••••••"></div><div class="field"><label>Password baru</label><div class="password-control"><input id="newPassword" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter"><button class="password-toggle" type="button" onclick="togglePassword('newPassword',this)" aria-label="Lihat password">Lihat</button></div></div><div class="field"><label>Ulangi password baru</label><div class="password-control"><input id="newPassword2" type="password" autocomplete="new-password" placeholder="Ulangi password baru"><button class="password-toggle" type="button" onclick="togglePassword('newPassword2',this)" aria-label="Lihat password">Lihat</button></div></div><button class="btn full" onclick="submitPasswordReset()">RESET PASSWORD</button>`;
