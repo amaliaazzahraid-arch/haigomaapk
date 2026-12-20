@@ -11,12 +11,12 @@
   /* HAI GOMA identity refresh */
   .auth{align-items:center;padding:28px 20px 36px;background:radial-gradient(ellipse at 50% 8%,#3b2b18 0,#17130e 34%,#090807 78%)}
   .authbox{max-width:430px}
-  .authbrand{margin-bottom:22px}
-  .logo-frame{width:min(270px,76vw);height:145px;margin:0 auto 8px;display:grid;place-items:center;overflow:hidden}
-  .logo-frame img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 22px #c19a4b22)}
-  .authbrand .brand{font-size:9px;letter-spacing:.34em;color:#b99a5d}
-  .authbrand h1{font:500 25px Georgia,serif;letter-spacing:.19em;color:#f1dfb5;margin:13px 0 7px}
-  .authbrand p{font-size:12px;letter-spacing:.035em;color:#a99e8c}
+  .authbrand{margin-bottom:20px}
+  .logo-frame{width:min(310px,84vw);height:104px;margin:0 auto 0;display:grid;place-items:center;overflow:visible}
+  .logo-frame img{display:block;width:100%;height:auto;max-height:100%;object-fit:contain;object-position:center;filter:drop-shadow(0 5px 18px #ffffff20)}
+  .authbrand .brand{font-size:10px;letter-spacing:.08em;line-height:1.25;color:#b99a5d;margin-top:-2px}
+  .authbrand h1{font:500 27px/1.2 Georgia,serif;letter-spacing:.055em;color:#f1dfb5;margin:17px 0 8px}
+  .authbrand p{font-size:12px;line-height:1.65;letter-spacing:0;color:#c0b5a3;max-width:370px;margin:0 auto}
   .auth-panel{padding:22px 20px 19px;border-radius:23px;background:linear-gradient(155deg,#211c15f5,#12100df7);border:1px solid #76603b;box-shadow:0 24px 70px #0009, inset 0 1px #ffffff0b}
   .auth-panel .tabs{margin:0 0 20px;background:#0d0b09;border:1px solid #332a1c}
   .auth-panel .tabs button{font-size:11px;letter-spacing:.12em}
@@ -36,6 +36,50 @@
   .admin-code{font:700 25px ui-monospace,monospace;letter-spacing:.2em;color:#f2dfa9}
   .auth .notice{margin:0 0 14px}
 
+  /* Simple, Gojek-inspired onboarding: clean white canvas, generous spacing, no busy photo background. */
+  .onboarding{min-height:100svh;background:#fff;color:#24211d;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top)) 25px calc(22px + env(safe-area-inset-bottom));}
+  .onboard-top{display:flex;align-items:center;justify-content:space-between;min-height:42px;}
+  .onboard-logo{font:500 25px/1 Georgia,serif;letter-spacing:.13em;color:#4a2b19;}
+  .onboard-logo small{display:block;font:600 8px/1.5 Inter,system-ui,sans-serif;letter-spacing:.12em;color:#9a7745;margin-top:5px;}
+  .onboard-skip{border:0;background:transparent;color:#6c6258;font-size:13px;padding:9px 2px;}
+  .onboard-main{width:100%;max-width:440px;margin:auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 0 18px;}
+  .onboard-art{width:min(78vw,300px);height:230px;border-radius:30px;background:#f5f0e7;display:grid;place-items:center;position:relative;overflow:hidden;margin:0 auto 34px;}
+  .onboard-art:before,.onboard-art:after{content:'';position:absolute;border-radius:50%;background:#e9dfcd;opacity:.75;}
+  .onboard-art:before{width:190px;height:190px;left:-80px;bottom:-95px}.onboard-art:after{width:145px;height:145px;right:-55px;top:-65px;background:#ead7b8;}
+  .onboard-symbol{position:relative;z-index:1;width:132px;height:132px;border-radius:38px;background:#fff;display:grid;place-items:center;color:#805a32;box-shadow:0 12px 30px #4a2b1910;font-size:64px;}
+  .onboard-symbol svg{width:82px;height:82px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .onboard-kicker{font-size:10px;letter-spacing:.17em;font-weight:800;color:#a07b48;margin-bottom:12px;text-transform:uppercase;}
+  .onboard-title{font:700 clamp(27px,7vw,34px)/1.17 Georgia,serif;color:#29231d;margin:0 0 14px;max-width:390px;}
+  .onboard-copy{font-size:15px;line-height:1.65;color:#6d665e;margin:0;max-width:390px;}
+  .onboard-note{font-size:12px;line-height:1.55;color:#806a4b;background:#f8f4ed;border-radius:13px;padding:12px 14px;margin-top:18px;max-width:390px;}
+  .onboard-voucher{margin-top:20px;width:100%;max-width:340px;border:1px dashed #b58d51;background:#fbf5e9;border-radius:18px;padding:18px;color:#4b2d18;}
+  .onboard-voucher strong{display:block;font-size:23px;letter-spacing:.04em;margin:5px 0;}
+  .onboard-voucher span{font-size:12px;color:#806a4b;}
+  .onboard-bottom{width:100%;max-width:440px;margin:0 auto;}
+  .onboard-dots{display:flex;justify-content:center;gap:8px;margin:0 0 25px;}
+  .onboard-dots button{width:7px;height:7px;border:0;border-radius:99px;padding:0;background:#d6d1c9;transition:all .2s;}
+  .onboard-dots button.active{width:22px;background:#805a32;}
+  .onboard-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;}
+  .onboard-action{border:1px solid #805a32;border-radius:30px;padding:15px 12px;font-size:15px;font-weight:750;letter-spacing:.01em;}
+  .onboard-action.login{background:#805a32;color:#fff;}
+  .onboard-action.register{background:#fff;color:#805a32;}
+  .onboard-action:active{transform:scale(.99)}
+  .onboard-caption{text-align:center;font-size:11px;color:#958d82;margin:12px 0 0;}
+  .onboard-auth{min-height:100vh;background:#fff;color:#24211d;display:flex;align-items:center;padding:24px 20px;}
+  .onboard-auth .authbox{max-width:430px;}
+  .onboard-auth .authbrand .brand{color:#8d6a3d;}
+  .onboard-auth .authbrand h1{color:#34271d;}
+  .onboard-auth .authbrand p,.onboard-auth .tiny{color:#81786e;}
+  .onboard-auth .auth-panel{background:#fff;border:1px solid #eee8df;box-shadow:0 10px 35px #3b2b1810;}
+  .onboard-auth .auth-panel .tabs{background:#f5f1eb;border:0;}
+  .onboard-auth .auth-panel .tabs button{color:#766e64;}
+  .onboard-auth .auth-panel .tabs button.active{background:#805a32;color:#fff;}
+  .onboard-auth .auth-panel .field label{color:#62574b;}
+  .onboard-auth .auth-panel .field input{background:#fff;border-color:#e4ddd2;color:#29231d;}
+  .onboard-auth .password-toggle{background:#f5f0e8;color:#68492b;border-color:#e3d6c1;}
+  .onboard-auth .auth-panel .btn.full{background:#805a32;color:#fff;box-shadow:none;}
+  .onboard-auth .auth-links a,.onboard-auth .link{color:#805a32;}
+  .onboard-auth .auth-foot{color:#8a8176;}
   @media(min-width:700px){.app{max-width:720px}.screen{padding-left:24px;padding-right:24px}.nav{width:min(720px,100%)}}
   </style>
 </head>
@@ -65,7 +109,23 @@ function shell(html,active='home',role='patient'){let nav=role==='admin'?[['over
 window.go=p=>{page=p;renderPage()};
 async function refreshProfile(){if(!session)return;const {data,error}=await supabase.from('profiles').select('*').eq('id',session.user.id).single();if(error)throw error;profile=data;if(profile.role==='therapist'){const r=await supabase.from('therapist_profiles').select('*').eq('user_id',profile.id).maybeSingle();therapistProfile=r.data} }
 async function start(){if(!configured){auth();return}const {data:{session:s}}=await supabase.auth.getSession();session=s;if(session){try{await refreshProfile();subscribeRealtime()}catch(e){console.error(e);toast('Profil belum siap: '+e.message)}}renderPage()}
-function auth(){clearInterval(flipTimer);root.innerHTML=`<div class="auth"><div class="authbox"><div class="authbrand"><div class="logo-frame"><img src="goma-logo.webp" alt="Logo HAI GOMA"></div><div class="brand">PREMIUM HOME WELLNESS</div><h1>WELCOME TO HAI GOMA</h1><p>Professional care, delivered to your door.</p></div>${configured?'':noteSetup()}<div class="auth-panel"><div class="tabs"><button class="${authMode==='login'?'active':''}" onclick="setAuth('login')">MASUK</button><button class="${authMode==='register'?'active':''}" onclick="setAuth('register')">DAFTAR</button></div><div id="authForm">${authForm()}</div></div><p class="auth-foot">Layanan wellness premium di rumah Anda.<br>Dengan melanjutkan, Anda menyetujui ketentuan layanan dan kebijakan privasi HAI GOMA.</p></div></div>`}
+const onboardingSlides=[
+ {kicker:'HAI GOMA · HOME WELLNESS',title:'Selamat datang di Hai Goma!',copy:'Aplikasi layanan kesehatan pijat, bekam dan lulur dengan terapis berpengalaman, profesional dan bersertifikasi. Ada diskon hingga 50% untuk kamu!',symbol:'<svg viewBox="0 0 100 100"><path d="M20 61c10-24 50-24 60 0M28 65c8-13 36-13 44 0M50 23v17M40 32h20M25 78h50"/><path d="M35 48c-4-6-3-13 2-17M65 48c4-6 3-13-2-17"/></svg>'},
+ {kicker:'TERAPIS PROFESIONAL',title:'Pilih terapis favorit kamu!',copy:'Temukan terapis profesional yang sesuai dengan kebutuhan dan preferensi kamu.',note:'HAI GOMA hanya menyediakan layanan wellness profesional. Tidak menerima layanan plus-plus, asusila, atau layanan yang melanggar hukum.',symbol:'<svg viewBox="0 0 100 100"><circle cx="50" cy="34" r="15"/><path d="M22 82c2-18 13-28 28-28s26 10 28 28M35 31c2-12 28-18 31 0M43 36h.1M57 36h.1"/></svg>'},
+ {kicker:'PILIH PERAWATAN',title:'Pijat Full Body / Reflexology',copy:'Meredakan pegal, membantu mengurangi ketegangan otot, dan mengembalikan rasa nyaman pada tubuh.',symbol:'<svg viewBox="0 0 100 100"><path d="M18 65c10-12 18-18 27-18 6 0 8 5 4 9l-8 8M51 63l17-17c5-5 13 2 8 7L59 72M20 72l12 8c7 4 14 4 21 0l24-15M35 43l-5-8M48 39l-1-10M61 42l4-8"/></svg>'},
+ {kicker:'BODY TREATMENT',title:'Pijat + Lulur',copy:'Membantu merilekskan tubuh, melancarkan sirkulasi, sekaligus membuat kulit terasa lebih bersih dan halus.',symbol:'<svg viewBox="0 0 100 100"><path d="M22 68c10-20 46-20 56 0M30 68l-7 13h54l-7-13M36 43c0-8 7-14 14-14s14 6 14 14M42 47l-8 8M58 47l8 8M50 12v9M24 25l7 7M76 25l-7 7"/></svg>'},
+ {kicker:'CUPPING THERAPY',title:'Bekam Kering / Basah',copy:'Bekam kering: terapi tanpa sayatan yang menggunakan tekanan vakum untuk membantu meredakan pegal dan ketegangan otot. Bekam basah: terapi dengan sayatan ringan dan pengeluaran darah terbatas pada area tubuh tertentu.',note:'Pilihan perawatan sesuai kebutuhan tubuh untuk membantu memberikan rasa lebih ringan, nyaman, dan rileks.',symbol:'<svg viewBox="0 0 100 100"><path d="M30 23h40l-5 43c-1 9-29 9-30 0zM35 23c0-10 30-10 30 0M40 40h20M42 52c4 4 12 4 16 0M50 64v9"/></svg>'},
+ {kicker:'PROMO KHUSUS MEMBER',title:'Nikmati voucher spesial HAI GOMA!',copy:'Gunakan voucher berikut untuk menikmati perawatan wellness di rumah dengan lebih hemat.',voucher:true,symbol:'<svg viewBox="0 0 100 100"><path d="M17 30h66v15a10 10 0 0 0 0 20v15H17V65a10 10 0 0 0 0-20zM50 30v50M39 45h.1M61 65h.1"/></svg>'}
+];
+let onboardingIndex=0;
+let onboardTouchX=null;
+function renderOnboarding(){const slide=onboardingSlides[onboardingIndex];root.innerHTML=`<section class="onboarding"><header class="onboard-top"><div class="onboard-logo">GOMA<small>PROFESSIONAL HOME MASSAGE &amp; WELLNESS</small></div><button class="onboard-skip" onclick="finishOnboarding()">Lewati</button></header><main class="onboard-main" ontouchstart="onboardTouchStart(event)" ontouchend="onboardTouchEnd(event)"><div class="onboard-art"><div class="onboard-symbol">${slide.symbol}</div></div><div class="onboard-kicker">${slide.kicker}</div><h1 class="onboard-title">${slide.title}</h1><p class="onboard-copy">${slide.copy}</p>${slide.note?`<div class="onboard-note">${slide.note}</div>`:''}${slide.voucher?`<div class="onboard-voucher"><span>VOUCHER DISKON</span><strong>GOMATREAR26</strong><span>FREE TRANSPORT + FREE TOTOK WAJAH</span></div>`:''}</main><footer class="onboard-bottom"><div class="onboard-dots">${onboardingSlides.map((_,i)=>`<button class="${i===onboardingIndex?'active':''}" aria-label="Slide ${i+1}" onclick="showOnboardingSlide(${i})"></button>`).join('')}</div><div class="onboard-actions"><button class="onboard-action login" onclick="openOnboardingAuth('login')">Masuk</button><button class="onboard-action register" onclick="openOnboardingAuth('register')">Daftar</button></div><p class="onboard-caption">${onboardingIndex+1} dari ${onboardingSlides.length} · Geser untuk melihat slide</p></footer></section>`;}
+window.showOnboardingSlide=i=>{onboardingIndex=Math.max(0,Math.min(onboardingSlides.length-1,i));renderOnboarding()};
+window.onboardTouchStart=e=>{onboardTouchX=e.changedTouches?.[0]?.clientX??null};
+window.onboardTouchEnd=e=>{if(onboardTouchX===null)return;const dx=e.changedTouches?.[0]?.clientX-onboardTouchX;onboardTouchX=null;if(Math.abs(dx)>45){if(dx<0&&onboardingIndex<onboardingSlides.length-1)showOnboardingSlide(onboardingIndex+1);else if(dx>0&&onboardingIndex>0)showOnboardingSlide(onboardingIndex-1)}};
+window.openOnboardingAuth=mode=>{try{localStorage.setItem('haiGomaOnboardingSeen','1')}catch(e){}authMode=mode;auth(true)};
+window.finishOnboarding=()=>{try{localStorage.setItem('haiGomaOnboardingSeen','1')}catch(e){};auth(true)};
+function auth(showLogin=false){clearInterval(flipTimer);if(!showLogin){let seen=false;try{seen=localStorage.getItem('haiGomaOnboardingSeen')==='1'}catch(e){}if(!seen){renderOnboarding();return}}root.innerHTML=`<div class="onboard-auth"><div class="authbox"><div class="authbrand"><div class="logo-frame"><img src="goma-logo-white.webp?v=2" alt="Logo HAI GOMA"></div><div class="brand">Professional Home Massage &amp; Wellness</div><h1>Selamat Datang di<br>Hai Goma</h1><p>Layanan kesehatan pijat, bekam dan lulur dengan terapis berpengalaman, profesional dan bersertifikasi.</p></div>${configured?'':noteSetup()}<div class="auth-panel"><div class="tabs"><button class="${authMode==='login'?'active':''}" onclick="setAuth('login')">MASUK</button><button class="${authMode==='register'?'active':''}" onclick="setAuth('register')">DAFTAR</button></div><div id="authForm">${authForm()}</div></div><p class="auth-foot">Dengan melanjutkan, Anda menyetujui ketentuan layanan dan kebijakan privasi HAI GOMA.</p></div></div>`}
 function authForm(){
  if(authMode==='forgot')return `<a class="back-link" onclick="setAuth('login')">← Kembali ke masuk</a><div class="auth-kicker">ACCOUNT RECOVERY</div><h2 style="font:23px Georgia;text-align:center;margin:0 0 8px">Lupa Password?</h2><p class="tiny" style="margin:0 0 18px">Masukkan nomor WhatsApp yang terdaftar. Admin akan membantu verifikasi akun Anda.</p><div class="field"><label>Nomor WhatsApp terdaftar</label><input id="resetPhone" inputmode="tel" placeholder="08xxxxxxxxxx"></div><button class="btn full" onclick="requestResetCode()">MINTA KODE ADMIN</button><div class="notice" style="margin-top:14px">Kode bersifat rahasia, hanya berlaku satu kali selama 5 menit. Jangan bagikan kode kepada orang lain.</div><div class="field"><label>Kode admin 6 digit</label><input id="resetCode" inputmode="numeric" maxlength="6" placeholder="••••••"></div><div class="field"><label>Password baru</label><div class="password-control"><input id="newPassword" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter"><button class="password-toggle" type="button" onclick="togglePassword('newPassword',this)" aria-label="Lihat password">Lihat</button></div></div><div class="field"><label>Ulangi password baru</label><div class="password-control"><input id="newPassword2" type="password" autocomplete="new-password" placeholder="Ulangi password baru"><button class="password-toggle" type="button" onclick="togglePassword('newPassword2',this)" aria-label="Lihat password">Lihat</button></div></div><button class="btn full" onclick="submitPasswordReset()">RESET PASSWORD</button>`;
  if(authMode==='therapistLogin')return `<a class="back-link" onclick="setAuth('login')">← Kembali ke login pasien</a><div class="auth-kicker">THERAPIST PORTAL</div><h2 style="font:23px Georgia;text-align:center;margin:0 0 18px">Masuk Terapis</h2><div class="field"><label>Nomor WhatsApp terdaftar</label><input id="loginPhone" inputmode="tel" placeholder="08xxxxxxxxxx"></div><div class="field"><label>Password</label><div class="password-control"><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password"><button class="password-toggle" type="button" onclick="togglePassword('loginPass',this)" aria-label="Lihat password">Lihat</button></div></div><button class="btn full" onclick="login('therapist')">MASUK SEBAGAI TERAPIS</button><div class="auth-links"><a onclick="setAuth('forgot')">LUPA PASSWORD?</a><a onclick="setAuth('therapist')">Daftar sebagai terapis</a></div>`;
