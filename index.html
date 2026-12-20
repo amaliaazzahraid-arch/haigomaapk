@@ -40,8 +40,8 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 // Isi dua nilai ini setelah membuat project Supabase. Jangan pernah memasukkan service_role key ke aplikasi.
-const SUPABASE_URL = 'PASTE_SUPABASE_PROJECT_URL';
-const SUPABASE_ANON_KEY = 'PASTE_SUPABASE_ANON_OR_PUBLISHABLE_KEY';
+const SUPABASE_URL = 'https://eacnijmgswwrtfiddeql.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_v5p6XOerYYi__2sAMlUhcw_RPWh-u2q';
 const configured = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('PASTE_') && SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes('PASTE_');
 const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth:{ persistSession:true, autoRefreshToken:true, detectSessionInUrl:true } }) : null;
 const $=s=>document.querySelector(s), root=$('#root');
