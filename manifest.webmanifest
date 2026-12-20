@@ -1,0 +1,14 @@
+{
+  "name": "HAI GOMA — Premium Home Wellness",
+  "short_name": "HAI GOMA",
+  "description": "Booking layanan wellness ke rumah dan manajemen terapis HAI GOMA.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#100e0b",
+  "theme_color": "#100e0b",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
